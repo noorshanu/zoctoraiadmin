@@ -18,6 +18,9 @@ import Blank from "./pages/Blank";
 import AppLayout from "./layout/AppLayout";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 import Home from "./pages/Dashboard/Home";
+import RequireAdmin from "./components/auth/RequireAdmin";
+import AdminUsers from "./pages/AdminUsers";
+import AdminUserDetails from "./pages/AdminUserDetails";
 
 export default function App() {
   return (
@@ -26,8 +29,16 @@ export default function App() {
         <ScrollToTop />
         <Routes>
           {/* Dashboard Layout */}
-          <Route element={<AppLayout />}>
+          <Route
+            element={
+              <RequireAdmin>
+                <AppLayout />
+              </RequireAdmin>
+            }
+          >
             <Route index path="/" element={<Home />} />
+            <Route path="/users" element={<AdminUsers />} />
+            <Route path="/users/:userId" element={<AdminUserDetails />} />
 
             {/* Others Page */}
             <Route path="/profile" element={<UserProfiles />} />
